@@ -11,6 +11,7 @@ Câu trả lời của product owner cho những chỗ class brief chưa nói t�
 | Bạn muốn biết | Xem |
 |---|---|
 | Ai tạo lớp, lab; sinh viên vào lớp; ai thấy dữ liệu của ai | [FAQ-01](#faq-01) |
+| Ai tạo tài khoản sinh viên, TA; có được tự chọn vai trò không | [FAQ-15](#faq-15) |
 | Nộp nhiều lần, bài nào được tính; sinh viên thấy gì ngay khi nộp | [FAQ-02](#faq-02) |
 | Nộp trễ, gia hạn, tính giờ theo đâu | [FAQ-03](#faq-03) |
 | Bài WA, TLE, CE… được mấy điểm; TA cho điểm theo ý tưởng | [FAQ-04](#faq-04) |
@@ -52,6 +53,24 @@ Câu trả lời của product owner cho những chỗ class brief chưa nói t�
 - **Ai thấy gì:** TA chỉ thấy lab, bài nộp và hàng chờ của lớp mình. Sinh viên chỉ thấy lab của lớp mình và **bài nộp của chính mình**.
 
 **Lý do.** Brief đã nêu "TAs belong to classes" và "each lab belongs to a class". Mục này ghi rõ ai được làm gì, để mọi nhóm viết luật phân quyền giống nhau và red-team ở PA#4 có cùng một chuẩn để thử.
+
+---
+
+<a id="faq-15"></a>
+### FAQ-15: Tài khoản sinh viên và TA được tạo thế nào?
+
+*2026-12-23. Brief: mục 4, ý 1; chưa quy định cách cấp tài khoản.*
+**Từ khoá:** tài khoản, đăng ký, tự đăng ký, import danh sách, admin, TA, student, role, invitation.
+
+**Trả lời.**
+
+- Sinh viên có thể tự đăng ký bằng email, mật khẩu và MSSV; hoặc tài khoản sinh viên được tạo từ danh sách lớp do người có quyền quản lý cung cấp. Mỗi nhóm có thể triển khai một hoặc cả hai cách.
+- Tài khoản tạo qua luồng tự đăng ký luôn có vai trò sinh viên. Không cho người đăng ký tự chọn vai trò TA hoặc admin, kể cả khi gửi thêm trường role qua API.
+- Tài khoản TA do admin tạo. Việc tạo tài khoản và việc gán TA vào lớp là hai thao tác riêng; TA chỉ được truy cập lớp đã được gán.
+- Có tài khoản chưa đồng nghĩa với đã vào lớp. Sinh viên tham gia bằng mã mời hoặc được thêm vào lớp theo FAQ-01.
+- Không công khai mật khẩu thật. Nếu hệ thống cấp mật khẩu tạm, chỉ trao cho đúng người nhận và cho phép đổi mật khẩu.
+
+**Lý do.** Tách việc xác thực tài khoản khỏi quyền vào lớp và quyền TA giúp các nhóm triển khai đăng ký thuận tiện mà không tạo đường nâng quyền tự phục vụ. Mục này bổ sung FAQ-01, không thay đổi phạm vi truy cập lớp của từng vai trò.
 
 ---
 
